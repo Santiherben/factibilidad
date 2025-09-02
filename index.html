@@ -1,0 +1,1730 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guía Didáctica: Análisis de Factibilidad en Ingeniería del Software</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+        }
+        
+        .academic-header {
+            background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+        }
+        
+        .module-card {
+            transition: all 0.3s ease;
+            border-left: 4px solid #3b82f6;
+        }
+        
+        .module-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+        
+        .case-study {
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+        }
+        
+        .financial-table {
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        .print-friendly {
+            -webkit-print-color-adjust: exact;
+            print-color-adjust: exact;
+        }
+        
+        .chart-container {
+            height: 400px;
+            margin: 20px 0;
+        }
+        
+        .risk-matrix {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1rem;
+        }
+        
+        .risk-item {
+            padding: 1rem;
+            border-radius: 8px;
+            text-align: center;
+            color: white;
+            font-weight: 500;
+        }
+        
+        .risk-low { background-color: #10b981; }
+        .risk-medium { background-color: #f59e0b; }
+        .risk-high { background-color: #ef4444; }
+        
+        .timeline {
+            position: relative;
+        }
+        
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 20px;
+            top: 0;
+            height: 100%;
+            width: 2px;
+            background: #3b82f6;
+        }
+        
+        .timeline-item {
+            position: relative;
+            padding-left: 60px;
+            margin-bottom: 30px;
+        }
+        
+        .timeline-marker {
+            position: absolute;
+            left: 10px;
+            top: 0;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: #3b82f6;
+            border: 3px solid white;
+            box-shadow: 0 0 0 3px #3b82f6;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 print-friendly">
+    
+    <!-- Header Académico -->
+    <header class="academic-header text-white py-8">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center">
+                <h1 class="text-4xl font-bold mb-2">Guía Didáctica</h1>
+                <h2 class="text-2xl font-medium mb-4">Análisis de Factibilidad en Ingeniería del Software</h2>
+                <div class="bg-white bg-opacity-20 rounded-lg p-4 inline-block">
+                    <p class="text-lg"><strong>Institución:</strong> UTU Canelones</p>
+                    <p><strong>Carrera:</strong> BT en Informática</p>
+                    <p><strong>Materia:</strong> Ingeniería del Software-Pro. Esp. Santiago Hernández</p>
+                    <p><strong>Año:</strong> 2025 | <strong>Semestre:</strong> Segundo</p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="max-w-7xl mx-auto px-6 py-8">
+        
+        <!-- 1. Programa -->
+        <section class="mb-12">
+            <div class="bg-white rounded-lg shadow-lg p-8">
+                <h2 class="text-3xl font-bold text-gray-800 mb-6 flex items-center">
+                    <i class="fas fa-graduation-cap text-blue-600 mr-3"></i>
+                    1. Programa
+                </h2>
+                
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div>
+                        <h3 class="text-xl font-semibold mb-4 text-blue-600">Información General</h3>
+                        <ul class="space-y-2">
+                            <li><strong>Curso:</strong> BT Informática</li>
+                            <li><strong>Plan:</strong> 2016 (Actualización 2023)</li>
+                            <li><strong>Año:</strong> 2025</li>
+                            <li><strong>Materia:</strong> Ing. del Software</li>
+                            <li><strong>Semestre:</strong> Segundo</li>
+                            <li><strong>Carga horaria:</strong> 4 horas semanales </li>
+                            <li><strong>Profesor:</strong> Santiago Hernández </li>
+                        </ul>
+                    </div>
+                    
+                    <div>
+                        <h3 class="text-xl font-semibold mb-4 text-blue-600">Prerrequisitos</h3>
+                        <ul class="space-y-2">
+                            <li>• Fundamentos de Ingeniería del Software</li>
+                            <li>• Matemática Aplicada</li>
+                            <li>• Gestión de Proyectos (recomendado)</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. Fundamentación -->
+        <section class="mb-12">
+            <div class="bg-white rounded-lg shadow-lg p-8">
+                <h2 class="text-3xl font-bold text-gray-800 mb-6 flex items-center">
+                    <i class="fas fa-lightbulb text-yellow-500 mr-3"></i>
+                    2. Fundamentación
+                </h2>
+                
+                <div class="text-lg leading-relaxed text-gray-700 space-y-4">
+                    <p>
+                        El <strong>análisis de factibilidad</strong> es un proceso crítico en el desarrollo de software que determina la viabilidad de un proyecto antes de comprometer recursos significativos. En el contexto actual de transformación digital, los profesionales de la informática deben ser capaces de evaluar no solo los aspectos técnicos, sino también los económicos, operativos y legales de las soluciones tecnológicas.
+                    </p>
+                    
+                    <p>
+                        Esta materia proporciona a los estudiantes las herramientas metodológicas para realizar evaluaciones integrales de factibilidad, combinando análisis cuantitativo con consideraciones cualitativas. A través de casos de estudio reales del contexto uruguayo, los estudiantes desarrollarán competencias para tomar decisiones informadas sobre la implementación de proyectos de software.
+                    </p>
+                    
+                    <p>
+                        La importancia de este conocimiento radica en que aproximadamente el <strong>70% de los proyectos de software fallan</strong> por deficiencias en la evaluación inicial de factibilidad, especialmente en aspectos económicos y de adopción por parte de usuarios finales.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Objetivos -->
+        <section class="mb-12">
+            <div class="bg-white rounded-lg shadow-lg p-8">
+                <h2 class="text-3xl font-bold text-gray-800 mb-6 flex items-center">
+                    <i class="fas fa-target text-green-600 mr-3"></i>
+                    3. Objetivos
+                </h2>
+                
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div>
+                        <h3 class="text-xl font-semibold mb-4 text-green-600">Objetivo General</h3>
+                        <p class="text-gray-700 leading-relaxed">
+                            Desarrollar competencias integrales para realizar análisis de factibilidad completos en proyectos de software, aplicando metodologías estructuradas que consideren las dimensiones técnica, económica, operativa y legal.
+                        </p>
+                    </div>
+                    
+                    <div>
+                        <h3 class="text-xl font-semibold mb-4 text-green-600">Objetivos Específicos</h3>
+                        <ul class="space-y-2 text-gray-700">
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-green-500 mr-2 mt-1"></i>
+                                Identificar y evaluar las diferentes dimensiones de factibilidad en proyectos de software
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-green-500 mr-2 mt-1"></i>
+                                Aplicar técnicas de análisis financiero (ROI, VAN, TIR) en contextos tecnológicos
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-green-500 mr-2 mt-1"></i>
+                                Realizar análisis de riesgo y desarrollar estrategias de mitigación
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-green-500 mr-2 mt-1"></i>
+                                Elaborar informes de factibilidad profesionales con recomendaciones fundamentadas
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. Contenidos -->
+        <section class="mb-12">
+            <div class="bg-white rounded-lg shadow-lg p-8">
+                <h2 class="text-3xl font-bold text-gray-800 mb-8 flex items-center">
+                    <i class="fas fa-book text-purple-600 mr-3"></i>
+                    4. Contenidos del Programa
+                </h2>
+                
+                <div class="space-y-6">
+                    <!-- Módulo 1 -->
+                    <div class="module-card bg-blue-50 rounded-lg p-6">
+                        <h3 class="text-2xl font-semibold text-blue-800 mb-4">
+                            <i class="fas fa-cogs mr-2"></i>
+                            Módulo 1: Fundamentos del Análisis de Factibilidad
+                        </h3>
+                        <div class="grid md:grid-cols-2 gap-4">
+                            <div>
+                                <h4 class="font-semibold mb-2">Contenidos Teóricos:</h4>
+                                <ul class="space-y-1 text-sm">
+                                    <li>• Conceptos básicos de factibilidad</li>
+                                    <li>• Ciclo de vida de proyectos de software</li>
+                                    <li>• Metodologías de evaluación</li>
+                                    <li>• Stakeholders y sus intereses</li>
+                                </ul>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold mb-2">Aplicación Práctica:</h4>
+                                <ul class="space-y-1 text-sm">
+                                    <li>• Identificación de proyectos factibles vs no factibles</li>
+                                    <li>• Análisis de casos de éxito y fracaso</li>
+                                    <li>• Workshop: "Mi primera evaluación"</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Módulo 2 -->
+                    <div class="module-card bg-green-50 rounded-lg p-6">
+                        <h3 class="text-2xl font-semibold text-green-800 mb-4">
+                            <i class="fas fa-calculator mr-2"></i>
+                            Módulo 2: Factibilidad Técnica y Operativa
+                        </h3>
+                        <div class="grid md:grid-cols-2 gap-4">
+                            <div>
+                                <h4 class="font-semibold mb-2">Factibilidad Técnica:</h4>
+                                <ul class="space-y-1 text-sm">
+                                    <li>• Evaluación de tecnologías disponibles</li>
+                                    <li>• Análisis de competencias técnicas</li>
+                                    <li>• Infraestructura y arquitectura</li>
+                                    <li>• Estimación de complejidad técnica</li>
+                                </ul>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold mb-2">Factibilidad Operativa:</h4>
+                                <ul class="space-y-1 text-sm">
+                                    <li>• Análisis de procesos actuales</li>
+                                    <li>• Resistencia al cambio</li>
+                                    <li>• Capacitación requerida</li>
+                                    <li>• Planes de contingencia</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Módulo 3 -->
+                    <div class="module-card bg-yellow-50 rounded-lg p-6">
+                        <h3 class="text-2xl font-semibold text-yellow-800 mb-4">
+                            <i class="fas fa-chart-line mr-2"></i>
+                            Módulo 3: Factibilidad Económica y Financiera
+                        </h3>
+                        <div class="grid md:grid-cols-2 gap-4">
+                            <div>
+                                <h4 class="font-semibold mb-2">Análisis de Costos:</h4>
+                                <ul class="space-y-1 text-sm">
+                                    <li>• Costos de desarrollo (CAPEX)</li>
+                                    <li>• Costos operativos (OPEX)</li>
+                                    <li>• Costos de oportunidad</li>
+                                    <li>• Análisis de sensibilidad</li>
+                                </ul>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold mb-2">Métricas Financieras:</h4>
+                                <ul class="space-y-1 text-sm">
+                                    <li>• ROI (Return on Investment)</li>
+                                    <li>• VAN (Valor Actual Neto)</li>
+                                    <li>• TIR (Tasa Interna de Retorno)</li>
+                                    <li>• Payback Period</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Módulo 4 -->
+                    <div class="module-card bg-red-50 rounded-lg p-6">
+                        <h3 class="text-2xl font-semibold text-red-800 mb-4">
+                            <i class="fas fa-balance-scale mr-2"></i>
+                            Módulo 4: Factibilidad Legal e Institucional
+                        </h3>
+                        <div class="grid md:grid-cols-2 gap-4">
+                            <div>
+                                <h4 class="font-semibold mb-2">Marco Legal:</h4>
+                                <ul class="space-y-1 text-sm">
+                                    <li>• Normativas de protección de datos (Ley 18.331)</li>
+                                    <li>• Regulaciones de comercio electrónico</li>
+                                    <li>• Propiedad intelectual</li>
+                                    <li>• Aspectos tributarios</li>
+                                </ul>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold mb-2">Aspectos Institucionales:</h4>
+                                <ul class="space-y-1 text-sm">
+                                    <li>• Políticas organizacionales</li>
+                                    <li>• Procesos de aprobación</li>
+                                    <li>• Gestión de stakeholders</li>
+                                    <li>• Compliance y auditoría</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. Marco Teórico -->
+        <section class="mb-12">
+            <div class="bg-white rounded-lg shadow-lg p-8">
+                <h2 class="text-3xl font-bold text-gray-800 mb-8 flex items-center">
+                    <i class="fas fa-brain text-indigo-600 mr-3"></i>
+                    5. Marco Teórico: Análisis de Factibilidad
+                </h2>
+                
+                <div class="space-y-8">
+                    <!-- Definición -->
+                    <div>
+                        <h3 class="text-2xl font-semibold text-indigo-600 mb-4">5.1 Definición y Conceptos Clave</h3>
+                        <div class="bg-indigo-50 border-l-4 border-indigo-500 p-4 rounded">
+                            <p class="text-lg font-medium text-indigo-800 mb-2">
+                                "El análisis de factibilidad es un proceso sistemático de evaluación que determina la viabilidad técnica, económica, operativa y legal de un proyecto de software antes de su implementación."
+                            </p>
+                        </div>
+                        
+                        <div class="mt-6 grid md:grid-cols-2 gap-6">
+                            <div class="bg-gray-50 p-4 rounded-lg">
+                                <h4 class="font-semibold text-gray-800 mb-2">¿Por qué es importante?</h4>
+                                <ul class="space-y-1 text-sm text-gray-600">
+                                    <li>• Reduce riesgo de fracaso del proyecto</li>
+                                    <li>• Optimiza asignación de recursos</li>
+                                    <li>• Facilita toma de decisiones informadas</li>
+                                    <li>• Identifica problemas antes de la implementación</li>
+                                </ul>
+                            </div>
+                            <div class="bg-gray-50 p-4 rounded-lg">
+                                <h4 class="font-semibold text-gray-800 mb-2">Estadísticas Relevantes</h4>
+                                <ul class="space-y-1 text-sm text-gray-600">
+                                    <li>• 70% proyectos fallan por evaluación inadecuada</li>
+                                    <li>• ROI promedio proyectos exitosos: +25%</li>
+                                    <li>• Tiempo promedio análisis: 4-8 semanas</li>
+                                    <li>• Costo análisis: 3-5% presupuesto total</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Dimensiones -->
+                    <div>
+                        <h3 class="text-2xl font-semibold text-indigo-600 mb-6">5.2 Dimensiones del Análisis de Factibilidad</h3>
+                        
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <!-- Factibilidad Técnica -->
+                            <div class="border border-blue-200 rounded-lg p-6 bg-blue-50">
+                                <h4 class="text-xl font-semibold text-blue-800 mb-3 flex items-center">
+                                    <i class="fas fa-microchip text-blue-600 mr-2"></i>
+                                    Factibilidad Técnica
+                                </h4>
+                                <p class="text-sm mb-3 text-blue-700">Evalúa si es posible desarrollar la solución con la tecnología disponible.</p>
+                                <div class="space-y-2 text-sm">
+                                    <div><strong>Aspectos clave:</strong></div>
+                                    <ul class="space-y-1 text-blue-600">
+                                        <li>• Disponibilidad de tecnología</li>
+                                        <li>• Competencias del equipo técnico</li>
+                                        <li>• Infraestructura requerida</li>
+                                        <li>• Complejidad de integración</li>
+                                        <li>• Escalabilidad y rendimiento</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <!-- Factibilidad Económica -->
+                            <div class="border border-green-200 rounded-lg p-6 bg-green-50">
+                                <h4 class="text-xl font-semibold text-green-800 mb-3 flex items-center">
+                                    <i class="fas fa-dollar-sign text-green-600 mr-2"></i>
+                                    Factibilidad Económica
+                                </h4>
+                                <p class="text-sm mb-3 text-green-700">Determina si el proyecto es económicamente viable y rentable.</p>
+                                <div class="space-y-2 text-sm">
+                                    <div><strong>Métricas principales:</strong></div>
+                                    <ul class="space-y-1 text-green-600">
+                                        <li>• ROI (Return on Investment)</li>
+                                        <li>• VAN (Valor Actual Neto)</li>
+                                        <li>• Payback Period</li>
+                                        <li>• Análisis costo-beneficio</li>
+                                        <li>• Punto de equilibrio</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <!-- Factibilidad Operativa -->
+                            <div class="border border-yellow-200 rounded-lg p-6 bg-yellow-50">
+                                <h4 class="text-xl font-semibold text-yellow-800 mb-3 flex items-center">
+                                    <i class="fas fa-users text-yellow-600 mr-2"></i>
+                                    Factibilidad Operativa
+                                </h4>
+                                <p class="text-sm mb-3 text-yellow-700">Evalúa si la organización puede adoptar y operar la solución.</p>
+                                <div class="space-y-2 text-sm">
+                                    <div><strong>Factores críticos:</strong></div>
+                                    <ul class="space-y-1 text-yellow-600">
+                                        <li>• Aceptación de usuarios</li>
+                                        <li>• Cambios en procesos</li>
+                                        <li>• Capacitación requerida</li>
+                                        <li>• Resistencia al cambio</li>
+                                        <li>• Soporte organizacional</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <!-- Factibilidad Legal -->
+                            <div class="border border-red-200 rounded-lg p-6 bg-red-50">
+                                <h4 class="text-xl font-semibold text-red-800 mb-3 flex items-center">
+                                    <i class="fas fa-gavel text-red-600 mr-2"></i>
+                                    Factibilidad Legal
+                                </h4>
+                                <p class="text-sm mb-3 text-red-700">Verifica cumplimiento de normativas y regulaciones aplicables.</p>
+                                <div class="space-y-2 text-sm">
+                                    <div><strong>Áreas de análisis:</strong></div>
+                                    <ul class="space-y-1 text-red-600">
+                                        <li>• Protección de datos personales</li>
+                                        <li>• Propiedad intelectual</li>
+                                        <li>• Regulaciones sectoriales</li>
+                                        <li>• Aspectos contractuales</li>
+                                        <li>• Compliance normativo</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ROI Explicación Detallada -->
+                    <div>
+                        <h3 class="text-2xl font-semibold text-indigo-600 mb-6">5.3 ROI (Return on Investment) - Análisis Detallado</h3>
+                        
+                        <div class="bg-gradient-to-r from-blue-50 to-indigo-50 p-6 rounded-lg border">
+                            <div class="grid md:grid-cols-2 gap-8">
+                                <div>
+                                    <h4 class="text-xl font-semibold text-indigo-800 mb-4">Fórmula y Cálculo</h4>
+                                    <div class="bg-white p-4 rounded border-2 border-indigo-200 text-center">
+                                        <div class="text-2xl font-bold text-indigo-600 mb-2">ROI = ((Beneficios - Inversión) / Inversión) × 100</div>
+                                        <div class="text-sm text-indigo-500">Expresado como porcentaje anual</div>
+                                    </div>
+                                    
+                                    <div class="mt-4">
+                                        <h5 class="font-semibold mb-2">Ejemplo Práctico:</h5>
+                                        <div class="bg-indigo-100 p-3 rounded text-sm">
+                                            <div>Inversión inicial: $10,000</div>
+                                            <div>Beneficio anual: $3,000</div>
+                                            <div class="font-semibold text-indigo-700 mt-2">ROI = ($3,000 / $10,000) × 100 = 30%</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div>
+                                    <h4 class="text-xl font-semibold text-indigo-800 mb-4">Interpretación de Resultados</h4>
+                                    <div class="space-y-3">
+                                        <div class="flex items-center bg-green-100 p-2 rounded">
+                                            <i class="fas fa-arrow-up text-green-600 mr-2"></i>
+                                            <span class="text-sm"><strong>ROI > 15%:</strong> Excelente inversión</span>
+                                        </div>
+                                        <div class="flex items-center bg-blue-100 p-2 rounded">
+                                            <i class="fas fa-arrow-right text-blue-600 mr-2"></i>
+                                            <span class="text-sm"><strong>ROI 5-15%:</strong> Inversión aceptable</span>
+                                        </div>
+                                        <div class="flex items-center bg-yellow-100 p-2 rounded">
+                                            <i class="fas fa-exclamation text-yellow-600 mr-2"></i>
+                                            <span class="text-sm"><strong>ROI 0-5%:</strong> Revisar proyecto</span>
+                                        </div>
+                                        <div class="flex items-center bg-red-100 p-2 rounded">
+                                            <i class="fas fa-arrow-down text-red-600 mr-2"></i>
+                                            <span class="text-sm"><strong>ROI < 0%:</strong> Pérdida financiera</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. Caso de Estudio Completo -->
+        <section class="mb-12">
+            <div class="case-study rounded-lg shadow-lg p-8">
+                <h2 class="text-3xl font-bold text-gray-800 mb-8 flex items-center">
+                    <i class="fas fa-microscope text-teal-600 mr-3"></i>
+                    6. Caso de Estudio: App Web para Cantina UTU Canelones
+                </h2>
+                
+                <!-- Contexto -->
+                <div class="bg-white rounded-lg p-6 mb-6 shadow">
+                    <h3 class="text-2xl font-semibold text-teal-700 mb-4">6.1 Contexto y Problemática</h3>
+                    
+                    <div class="grid md:grid-cols-3 gap-6">
+                        <div class="bg-teal-50 p-4 rounded-lg">
+                            <h4 class="font-semibold text-teal-800 mb-3 flex items-center">
+                                <i class="fas fa-users mr-2"></i>
+                                Usuarios
+                            </h4>
+                            <ul class="space-y-1 text-sm text-teal-700">
+                                <li>• 800 estudiantes</li>
+                                <li>• 100 docentes/administrativos</li>
+                                <li>• 3 empleados cantina</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="bg-orange-50 p-4 rounded-lg">
+                            <h4 class="font-semibold text-orange-800 mb-3 flex items-center">
+                                <i class="fas fa-exclamation-triangle mr-2"></i>
+                                Problemas Actuales
+                            </h4>
+                            <ul class="space-y-1 text-sm text-orange-700">
+                                <li>• Colas de 8-12 minutos</li>
+                                <li>• 15% deserción por espera</li>
+                                <li>• Congestión en horarios pico</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="bg-green-50 p-4 rounded-lg">
+                            <h4 class="font-semibold text-green-800 mb-3 flex items-center">
+                                <i class="fas fa-chart-bar mr-2"></i>
+                                Datos Actuales
+                            </h4>
+                            <ul class="space-y-1 text-sm text-green-700">
+                                <li>• Ventas: $2,800 USD/mes</li>
+                                <li>• Ticket promedio: $3.50</li>
+                                <li>• Frecuencia: 2.5 compras/semana</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Propuesta de Solución -->
+                <div class="bg-white rounded-lg p-6 mb-6 shadow">
+                    <h3 class="text-2xl font-semibold text-teal-700 mb-4">6.2 Propuesta de Solución: App Web</h3>
+                    
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <h4 class="font-semibold text-gray-800 mb-3">Funcionalidades Principales</h4>
+                            <ul class="space-y-2">
+                                <li class="flex items-center">
+                                    <i class="fas fa-mobile-alt text-blue-500 mr-2"></i>
+                                    <span class="text-sm">Catálogo digital responsive</span>
+                                </li>
+                                <li class="flex items-center">
+                                    <i class="fas fa-shopping-cart text-blue-500 mr-2"></i>
+                                    <span class="text-sm">Sistema de pedidos con horario de retiro</span>
+                                </li>
+                                <li class="flex items-center">
+                                    <i class="fas fa-credit-card text-blue-500 mr-2"></i>
+                                    <span class="text-sm">Integración con Mercado Pago</span>
+                                </li>
+                                <li class="flex items-center">
+                                    <i class="fas fa-bell text-blue-500 mr-2"></i>
+                                    <span class="text-sm">Notificaciones push</span>
+                                </li>
+                                <li class="flex items-center">
+                                    <i class="fas fa-cog text-blue-500 mr-2"></i>
+                                    <span class="text-sm">Panel administrativo</span>
+                                </li>
+                            </ul>
+                        </div>
+                        
+                        <div>
+                            <h4 class="font-semibold text-gray-800 mb-3">Beneficios Esperados</h4>
+                            <ul class="space-y-2">
+                                <li class="flex items-center">
+                                    <i class="fas fa-clock text-green-500 mr-2"></i>
+                                    <span class="text-sm">Reducción 70% tiempo de espera</span>
+                                </li>
+                                <li class="flex items-center">
+                                    <i class="fas fa-arrow-up text-green-500 mr-2"></i>
+                                    <span class="text-sm">Aumento 15% en ventas estimado</span>
+                                </li>
+                                <li class="flex items-center">
+                                    <i class="fas fa-user-friends text-green-500 mr-2"></i>
+                                    <span class="text-sm">Mejor experiencia del usuario</span>
+                                </li>
+                                <li class="flex items-center">
+                                    <i class="fas fa-chart-line text-green-500 mr-2"></i>
+                                    <span class="text-sm">Análisis de datos de ventas</span>
+                                </li>
+                                <li class="flex items-center">
+                                    <i class="fas fa-shield-alt text-green-500 mr-2"></i>
+                                    <span class="text-sm">Reducción de contacto físico</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Análisis de Factibilidad -->
+                <div class="space-y-6">
+                    
+                    <!-- Factibilidad Técnica -->
+                    <div class="bg-white rounded-lg p-6 shadow">
+                        <h3 class="text-xl font-semibold text-blue-700 mb-4 flex items-center">
+                            <i class="fas fa-microchip text-blue-600 mr-2"></i>
+                            6.3 Análisis de Factibilidad Técnica
+                        </h3>
+                        
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div>
+                                <h4 class="font-semibold mb-3">Tecnologías Requeridas</h4>
+                                <div class="bg-blue-50 p-4 rounded">
+                                    <div class="space-y-2 text-sm">
+                                        <div><strong>Frontend:</strong> React/Angular PWA</div>
+                                        <div><strong>Backend:</strong> Node.js/Express</div>
+                                        <div><strong>Base de datos:</strong> PostgreSQL</div>
+                                        <div><strong>Pagos:</strong> Mercado Pago SDK</div>
+                                        <div><strong>Hosting:</strong> AWS/Digital Ocean</div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div>
+                                <h4 class="font-semibold mb-3">Evaluación de Complejidad</h4>
+                                <div class="space-y-3">
+                                    <div class="flex items-center justify-between bg-green-100 p-2 rounded">
+                                        <span class="text-sm">Desarrollo Frontend</span>
+                                        <span class="bg-green-500 text-white px-2 py-1 rounded text-xs">BAJO</span>
+                                    </div>
+                                    <div class="flex items-center justify-between bg-yellow-100 p-2 rounded">
+                                        <span class="text-sm">Integración Pagos</span>
+                                        <span class="bg-yellow-500 text-white px-2 py-1 rounded text-xs">MEDIO</span>
+                                    </div>
+                                    <div class="flex items-center justify-between bg-green-100 p-2 rounded">
+                                        <span class="text-sm">Sistema Notificaciones</span>
+                                        <span class="bg-green-500 text-white px-2 py-1 rounded text-xs">BAJO</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-6 bg-green-100 border-l-4 border-green-500 p-4">
+                            <div class="flex items-center">
+                                <i class="fas fa-check-circle text-green-600 mr-2"></i>
+                                <strong class="text-green-800">Veredicto Técnico: FACTIBLE</strong>
+                            </div>
+                            <p class="text-green-700 text-sm mt-1">Tecnologías maduras disponibles, complejidad manejable para equipo de 3 desarrolladores en 3-4 meses.</p>
+                        </div>
+                    </div>
+
+                    <!-- Factibilidad Económica -->
+                    <div class="bg-white rounded-lg p-6 shadow">
+                        <h3 class="text-xl font-semibold text-green-700 mb-4 flex items-center">
+                            <i class="fas fa-dollar-sign text-green-600 mr-2"></i>
+                            6.4 Análisis de Factibilidad Económica
+                        </h3>
+                        
+                        <!-- Tabla de Costos -->
+                        <div class="mb-6">
+                            <h4 class="font-semibold mb-3">Inversión Inicial</h4>
+                            <div class="overflow-x-auto">
+                                <table class="financial-table w-full bg-white border border-gray-200 rounded-lg">
+                                    <thead class="bg-gray-50">
+                                        <tr>
+                                            <th class="px-4 py-3 text-left text-sm font-semibold text-gray-700">Concepto</th>
+                                            <th class="px-4 py-3 text-right text-sm font-semibold text-gray-700">Costo (USD)</th>
+                                            <th class="px-4 py-3 text-left text-sm font-semibold text-gray-700">Justificación</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody class="divide-y divide-gray-200">
+                                        <tr>
+                                            <td class="px-4 py-3 text-sm">Desarrollo de aplicación</td>
+                                            <td class="px-4 py-3 text-sm text-right font-mono">$4,200</td>
+                                            <td class="px-4 py-3 text-sm">3 desarrolladores × 3.5 meses</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="px-4 py-3 text-sm">Diseño UX/UI</td>
+                                            <td class="px-4 py-3 text-sm text-right font-mono">$800</td>
+                                            <td class="px-4 py-3 text-sm">Diseñador freelance</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="px-4 py-3 text-sm">Infraestructura inicial</td>
+                                            <td class="px-4 py-3 text-sm text-right font-mono">$500</td>
+                                            <td class="px-4 py-3 text-sm">Servidor, dominio, certificados</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="px-4 py-3 text-sm">Hardware (tablets, router)</td>
+                                            <td class="px-4 py-3 text-sm text-right font-mono">$600</td>
+                                            <td class="px-4 py-3 text-sm">2 tablets + router WiFi empresarial</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="px-4 py-3 text-sm">Testing y QA</td>
+                                            <td class="px-4 py-3 text-sm text-right font-mono">$400</td>
+                                            <td class="px-4 py-3 text-sm">2 semanas de pruebas</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="px-4 py-3 text-sm">Capacitación personal</td>
+                                            <td class="px-4 py-3 text-sm text-right font-mono">$300</td>
+                                            <td class="px-4 py-3 text-sm">20 horas formación</td>
+                                        </tr>
+                                        <tr class="bg-gray-50 font-semibold">
+                                            <td class="px-4 py-3 text-sm">TOTAL INVERSIÓN</td>
+                                            <td class="px-4 py-3 text-sm text-right font-mono">$6,800</td>
+                                            <td class="px-4 py-3 text-sm"></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- Costos Operativos -->
+                        <div class="mb-6">
+                            <h4 class="font-semibold mb-3">Costos Operativos Mensuales</h4>
+                            <div class="grid md:grid-cols-2 gap-4">
+                                <div class="bg-red-50 p-4 rounded border">
+                                    <div class="space-y-2 text-sm">
+                                        <div class="flex justify-between">
+                                            <span>Hosting y infraestructura</span>
+                                            <span class="font-mono">$95</span>
+                                        </div>
+                                        <div class="flex justify-between">
+                                            <span>Comisiones Mercado Pago</span>
+                                            <span class="font-mono">$98</span>
+                                        </div>
+                                        <div class="flex justify-between">
+                                            <span>Mantenimiento técnico</span>
+                                            <span class="font-mono">$120</span>
+                                        </div>
+                                        <div class="flex justify-between">
+                                            <span>Licencias software</span>
+                                            <span class="font-mono">$25</span>
+                                        </div>
+                                        <div class="border-t pt-2 font-semibold flex justify-between">
+                                            <span>TOTAL MENSUAL</span>
+                                            <span class="font-mono">$338</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="bg-green-50 p-4 rounded border">
+                                    <h5 class="font-semibold mb-2">Incremento Ingresos Proyectado</h5>
+                                    <div class="space-y-2 text-sm">
+                                        <div class="flex justify-between">
+                                            <span>Eliminación deserción (15%)</span>
+                                            <span class="font-mono text-green-600">+$420</span>
+                                        </div>
+                                        <div class="flex justify-between">
+                                            <span>Mayor frecuencia (5%)</span>
+                                            <span class="font-mono text-green-600">+$140</span>
+                                        </div>
+                                        <div class="border-t pt-2 font-semibold flex justify-between text-green-700">
+                                            <span>TOTAL MENSUAL</span>
+                                            <span class="font-mono">+$560</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Cálculo ROI -->
+                        <div class="bg-blue-50 border border-blue-200 p-6 rounded-lg">
+                            <h4 class="font-semibold text-blue-800 mb-4">Cálculo de ROI</h4>
+                            <div class="grid md:grid-cols-3 gap-4">
+                                <div class="bg-white p-4 rounded border text-center">
+                                    <div class="text-2xl font-bold text-blue-600">$560</div>
+                                    <div class="text-sm text-blue-500">Beneficio neto mensual</div>
+                                </div>
+                                <div class="bg-white p-4 rounded border text-center">
+                                    <div class="text-2xl font-bold text-blue-600">$6,800</div>
+                                    <div class="text-sm text-blue-500">Inversión inicial</div>
+                                </div>
+                                <div class="bg-white p-4 rounded border text-center">
+                                    <div class="text-2xl font-bold text-green-600">39.2%</div>
+                                    <div class="text-sm text-green-500">ROI anual</div>
+                                </div>
+                            </div>
+                            
+                            <div class="mt-4 bg-white p-3 rounded border-2 border-blue-300">
+                                <div class="text-center">
+                                    <div class="text-lg font-semibold text-blue-800">ROI = (($560 × 12) - $6,800) / $6,800 × 100 = 39.2%</div>
+                                    <div class="text-sm text-blue-600 mt-1">Tiempo de recuperación: 13 meses</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mt-6 bg-green-100 border-l-4 border-green-500 p-4">
+                            <div class="flex items-center">
+                                <i class="fas fa-check-circle text-green-600 mr-2"></i>
+                                <strong class="text-green-800">Veredicto Económico: FACTIBLE</strong>
+                            </div>
+                            <p class="text-green-700 text-sm mt-1">ROI del 39.2% anual es excelente. Recuperación de inversión en 13 meses es aceptable.</p>
+                        </div>
+                    </div>
+
+                    <!-- Gráfico ROI -->
+                    <div class="bg-white rounded-lg p-6 shadow">
+                        <h4 class="font-semibold mb-4">Proyección Financiera a 3 Años</h4>
+                        <div class="chart-container">
+                            <canvas id="roiChart"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Factibilidad Operativa -->
+                    <div class="bg-white rounded-lg p-6 shadow">
+                        <h3 class="text-xl font-semibold text-yellow-700 mb-4 flex items-center">
+                            <i class="fas fa-users text-yellow-600 mr-2"></i>
+                            6.5 Análisis de Factibilidad Operativa
+                        </h3>
+                        
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div>
+                                <h4 class="font-semibold mb-3">Impacto en Personal (3 empleados)</h4>
+                                <div class="space-y-3">
+                                    <div class="bg-yellow-50 p-3 rounded border">
+                                        <div class="font-medium text-yellow-800 mb-1">Cambios en Workflow</div>
+                                        <ul class="text-sm text-yellow-700 space-y-1">
+                                            <li>• Recepción digital de pedidos en tablet</li>
+                                            <li>• Preparación secuencial por horario</li>
+                                            <li>• Entrega identificada por código QR</li>
+                                            <li>• Menos presión en horarios pico</li>
+                                        </ul>
+                                    </div>
+                                    
+                                    <div class="bg-blue-50 p-3 rounded border">
+                                        <div class="font-medium text-blue-800 mb-1">Capacitación Requerida</div>
+                                        <ul class="text-sm text-blue-700 space-y-1">
+                                            <li>• Uso básico de tablets (8 horas)</li>
+                                            <li>• Gestión de tiempos (4 horas)</li>
+                                            <li>• Resolución problemas (8 horas)</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div>
+                                <h4 class="font-semibold mb-3">Adopción Estudiantil</h4>
+                                <div class="space-y-3">
+                                    <div class="bg-green-50 p-3 rounded border">
+                                        <div class="font-medium text-green-800 mb-1">Perfil Tecnológico</div>
+                                        <div class="space-y-2 text-sm text-green-700">
+                                            <div class="flex justify-between">
+                                                <span>Tiene smartphone con datos</span>
+                                                <span class="font-semibold">60%</span>
+                                            </div>
+                                            <div class="flex justify-between">
+                                                <span>Usa pagos digitales</span>
+                                                <span class="font-semibold">40%</span>
+                                            </div>
+                                            <div class="flex justify-between border-t pt-2">
+                                                <span>Adopción esperada Año 1</span>
+                                                <span class="font-semibold">35-45%</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="bg-purple-50 p-3 rounded border">
+                                        <div class="font-medium text-purple-800 mb-1">Factores Positivos</div>
+                                        <ul class="text-sm text-purple-700 space-y-1">
+                                            <li>• Reducción significativa de espera</li>
+                                            <li>• Herramientas familiares (Mercado Pago)</li>
+                                            <li>• Influencia de early adopters</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-6 bg-yellow-100 border-l-4 border-yellow-500 p-4">
+                            <div class="flex items-center">
+                                <i class="fas fa-check-circle text-yellow-600 mr-2"></i>
+                                <strong class="text-yellow-800">Veredicto Operativo: FACTIBLE</strong>
+                            </div>
+                            <p class="text-yellow-700 text-sm mt-1">Cambios operativos manejables. Personal receptivo con capacitación adecuada.</p>
+                        </div>
+                    </div>
+
+                    <!-- Factibilidad Legal -->
+                    <div class="bg-white rounded-lg p-6 shadow">
+                        <h3 class="text-xl font-semibold text-red-700 mb-4 flex items-center">
+                            <i class="fas fa-gavel text-red-600 mr-2"></i>
+                            6.6 Análisis de Factibilidad Legal e Institucional
+                        </h3>
+                        
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div>
+                                <h4 class="font-semibold mb-3">Marco Normativo Uruguay</h4>
+                                <div class="space-y-3">
+                                    <div class="bg-red-50 p-3 rounded border">
+                                        <div class="font-medium text-red-800 mb-1">Protección de Datos</div>
+                                        <ul class="text-sm text-red-700 space-y-1">
+                                            <li>• Ley 18.331 - Protección de datos personales</li>
+                                            <li>• Consentimiento para menores <13 años</li>
+                                            <li>• Política de privacidad específica</li>
+                                        </ul>
+                                    </div>
+                                    
+                                    <div class="bg-blue-50 p-3 rounded border">
+                                        <div class="font-medium text-blue-800 mb-1">Aspectos Tributarios</div>
+                                        <ul class="text-sm text-blue-700 space-y-1">
+                                            <li>• Facturación electrónica CFE-DGI</li>
+                                            <li>• Reportes automáticos via pasarela</li>
+                                            <li>• Tratamiento IVA según régimen actual</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div>
+                                <h4 class="font-semibold mb-3">Autorizaciones Institucionales</h4>
+                                <div class="space-y-3">
+                                    <div class="bg-orange-50 p-3 rounded border">
+                                        <div class="font-medium text-orange-800 mb-1">Proceso de Aprobación</div>
+                                        <ul class="text-sm text-orange-700 space-y-1">
+                                            <li>• Consejo CETP-UTU (2 semanas)</li>
+                                            <li>• Dirección Regional Canelones (1 semana)</li>
+                                            <li>• Comisión Alimentación (1 semana)</li>
+                                        </ul>
+                                    </div>
+                                    
+                                    <div class="bg-gray-50 p-3 rounded border">
+                                        <div class="font-medium text-gray-800 mb-1">Costos Adicionales</div>
+                                        <ul class="text-sm text-gray-700 space-y-1">
+                                            <li>• Sistema facturación: $45 USD/mes</li>
+                                            <li>• Seguro responsabilidad: $80 USD/mes</li>
+                                            <li>• Asesoría legal: $200 USD inicial</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-6 bg-orange-100 border-l-4 border-orange-500 p-4">
+                            <div class="flex items-center">
+                                <i class="fas fa-exclamation-triangle text-orange-600 mr-2"></i>
+                                <strong class="text-orange-800">Veredicto Legal: FACTIBLE CON CONDICIONES</strong>
+                            </div>
+                            <p class="text-orange-700 text-sm mt-1">Requiere tramitación previa de autorizaciones (4-6 semanas) y costos adicionales de compliance.</p>
+                        </div>
+                    </div>
+
+                    <!-- Matriz de Riesgos -->
+                    <div class="bg-white rounded-lg p-6 shadow">
+                        <h3 class="text-xl font-semibold text-purple-700 mb-4 flex items-center">
+                            <i class="fas fa-shield-alt text-purple-600 mr-2"></i>
+                            6.7 Matriz de Riesgos y Mitigaciones
+                        </h3>
+                        
+                        <div class="overflow-x-auto">
+                            <table class="w-full border border-gray-200 rounded-lg">
+                                <thead class="bg-gray-50">
+                                    <tr>
+                                        <th class="px-4 py-3 text-left text-sm font-semibold">Riesgo</th>
+                                        <th class="px-4 py-3 text-center text-sm font-semibold">Probabilidad</th>
+                                        <th class="px-4 py-3 text-center text-sm font-semibold">Impacto</th>
+                                        <th class="px-4 py-3 text-left text-sm font-semibold">Estrategia de Mitigación</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-gray-200 text-sm">
+                                    <tr>
+                                        <td class="px-4 py-3">Baja adopción estudiantil</td>
+                                        <td class="px-4 py-3 text-center"><span class="bg-yellow-100 text-yellow-800 px-2 py-1 rounded">Media</span></td>
+                                        <td class="px-4 py-3 text-center"><span class="bg-red-100 text-red-800 px-2 py-1 rounded">Alto</span></td>
+                                        <td class="px-4 py-3">Programa incentivos + embajadores estudiantiles</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="px-4 py-3">Resistencia personal cantina</td>
+                                        <td class="px-4 py-3 text-center"><span class="bg-green-100 text-green-800 px-2 py-1 rounded">Baja</span></td>
+                                        <td class="px-4 py-3 text-center"><span class="bg-red-100 text-red-800 px-2 py-1 rounded">Alto</span></td>
+                                        <td class="px-4 py-3">Capacitación intensiva + bonificación por adaptación</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="px-4 py-3">Fallas técnicas recurrentes</td>
+                                        <td class="px-4 py-3 text-center"><span class="bg-green-100 text-green-800 px-2 py-1 rounded">Baja</span></td>
+                                        <td class="px-4 py-3 text-center"><span class="bg-red-100 text-red-800 px-2 py-1 rounded">Alto</span></td>
+                                        <td class="px-4 py-3">SLA con desarrollador + sistema híbrido operativo</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="px-4 py-3">Problemas conectividad WiFi</td>
+                                        <td class="px-4 py-3 text-center"><span class="bg-red-100 text-red-800 px-2 py-1 rounded">Alta</span></td>
+                                        <td class="px-4 py-3 text-center"><span class="bg-yellow-100 text-yellow-800 px-2 py-1 rounded">Medio</span></td>
+                                        <td class="px-4 py-3">Upgrade infraestructura red + funcionalidad offline</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Recomendación Final -->
+                    <div class="bg-white rounded-lg p-6 shadow">
+                        <h3 class="text-xl font-semibold text-green-700 mb-4 flex items-center">
+                            <i class="fas fa-thumbs-up text-green-600 mr-2"></i>
+                            6.8 Recomendación Final
+                        </h3>
+                        
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div>
+                                <div class="bg-green-100 border border-green-300 p-4 rounded-lg mb-4">
+                                    <h4 class="text-lg font-semibold text-green-800 mb-2 flex items-center">
+                                        <i class="fas fa-check-circle mr-2"></i>
+                                        DECISIÓN: PROCEDER CON CONDICIONES
+                                    </h4>
+                                    <p class="text-green-700 text-sm">El proyecto presenta viabilidad en todas las dimensiones evaluadas con un ROI excelente del 39.2% anual.</p>
+                                </div>
+                                
+                                <div class="space-y-3">
+                                    <div>
+                                        <h5 class="font-semibold text-green-700 mb-2">Justificación Cuantitativa:</h5>
+                                        <ul class="space-y-1 text-sm">
+                                            <li>• ROI positivo en todos los escenarios</li>
+                                            <li>• Break-even alcanzable en 13 meses</li>
+                                            <li>• Beneficio proyectado: $11,000 en 3 años</li>
+                                            <li>• Riesgo financiero limitado</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div>
+                                <h5 class="font-semibold text-gray-700 mb-3">Condiciones Críticas para el Éxito:</h5>
+                                <div class="space-y-2">
+                                    <div class="flex items-start bg-blue-50 p-2 rounded">
+                                        <i class="fas fa-wifi text-blue-600 mr-2 mt-1"></i>
+                                        <span class="text-sm">Infraestructura de red robusta instalada antes del lanzamiento</span>
+                                    </div>
+                                    <div class="flex items-start bg-blue-50 p-2 rounded">
+                                        <i class="fas fa-stamp text-blue-600 mr-2 mt-1"></i>
+                                        <span class="text-sm">Aprobación institucional formal en primeros 60 días</span>
+                                    </div>
+                                    <div class="flex items-start bg-blue-50 p-2 rounded">
+                                        <i class="fas fa-chalkboard-teacher text-blue-600 mr-2 mt-1"></i>
+                                        <span class="text-sm">Capacitación exhaustiva del personal de cantina</span>
+                                    </div>
+                                    <div class="flex items-start bg-blue-50 p-2 rounded">
+                                        <i class="fas fa-gift text-blue-600 mr-2 mt-1"></i>
+                                        <span class="text-sm">Plan de incentivos para adopción temprana</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Plan de Implementación -->
+                    <div class="bg-white rounded-lg p-6 shadow">
+                        <h3 class="text-xl font-semibold text-indigo-700 mb-4 flex items-center">
+                            <i class="fas fa-road text-indigo-600 mr-2"></i>
+                            6.9 Plan de Implementación por Fases
+                        </h3>
+                        
+                        <div class="timeline">
+                            <div class="timeline-item">
+                                <div class="timeline-marker bg-blue-500"></div>
+                                <div class="bg-blue-50 p-4 rounded-lg border border-blue-200">
+                                    <h4 class="font-semibold text-blue-800">Fase 1: Preparación (Meses 1-2)</h4>
+                                    <ul class="text-sm text-blue-700 mt-2 space-y-1">
+                                        <li>• Obtener autorizaciones institucionales</li>
+                                        <li>• Desarrollo MVP con funcionalidades básicas</li>
+                                        <li>• Upgrade infraestructura WiFi</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            
+                            <div class="timeline-item">
+                                <div class="timeline-marker bg-yellow-500"></div>
+                                <div class="bg-yellow-50 p-4 rounded-lg border border-yellow-200">
+                                    <h4 class="font-semibold text-yellow-800">Fase 2: Piloto Limitado (Mes 3)</h4>
+                                    <ul class="text-sm text-yellow-700 mt-2 space-y-1">
+                                        <li>• Lanzamiento beta con 50 estudiantes voluntarios</li>
+                                        <li>• Personal operando en modo híbrido</li>
+                                        <li>• Recolección feedback y ajustes</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            
+                            <div class="timeline-item">
+                                <div class="timeline-marker bg-green-500"></div>
+                                <div class="bg-green-50 p-4 rounded-lg border border-green-200">
+                                    <h4 class="font-semibold text-green-800">Fase 3: Lanzamiento Completo (Mes 4)</h4>
+                                    <ul class="text-sm text-green-700 mt-2 space-y-1">
+                                        <li>• Apertura a toda la comunidad educativa</li>
+                                        <li>• Campaña de adopción con incentivos</li>
+                                        <li>• Monitoreo intensivo de KPIs</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            
+                            <div class="timeline-item">
+                                <div class="timeline-marker bg-purple-500"></div>
+                                <div class="bg-purple-50 p-4 rounded-lg border border-purple-200">
+                                    <h4 class="font-semibold text-purple-800">Fase 4: Optimización (Meses 5-6)</h4>
+                                    <ul class="text-sm text-purple-700 mt-2 space-y-1">
+                                        <li>• Análisis de datos de uso</li>
+                                        <li>• Mejoras basadas en feedback real</li>
+                                        <li>• Expansión de funcionalidades según demanda</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. Ejercicios Prácticos -->
+        <section class="mb-12">
+            <div class="bg-white rounded-lg shadow-lg p-8">
+                <h2 class="text-3xl font-bold text-gray-800 mb-8 flex items-center">
+                    <i class="fas fa-dumbbell text-orange-600 mr-3"></i>
+                    7. Ejercicios Prácticos y Actividades
+                </h2>
+                
+                <div class="space-y-6">
+                    <!-- Ejercicio 1 -->
+                    <div class="bg-orange-50 border border-orange-200 rounded-lg p-6">
+                        <h3 class="text-xl font-semibold text-orange-800 mb-4 flex items-center">
+                            <i class="fas fa-calculator mr-2"></i>
+                            Ejercicio 1: Cálculo de ROI
+                        </h3>
+                        
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div>
+                                <h4 class="font-semibold mb-3">Escenario</h4>
+                                <div class="bg-white p-4 rounded border">
+                                    <p class="text-sm mb-3">Una empresa quiere implementar un sistema de gestión de inventario con los siguientes datos:</p>
+                                    <ul class="space-y-1 text-sm">
+                                        <li>• <strong>Inversión inicial:</strong> $15,000 USD</li>
+                                        <li>• <strong>Ahorro anual en personal:</strong> $8,000 USD</li>
+                                        <li>• <strong>Reducción de pérdidas:</strong> $3,000 USD/año</li>
+                                        <li>• <strong>Costos operativos anuales:</strong> $2,400 USD</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            
+                            <div>
+                                <h4 class="font-semibold mb-3">Preguntas</h4>
+                                <div class="space-y-3">
+                                    <div class="bg-white p-3 rounded border">
+                                        <div class="text-sm">
+                                            <strong>A)</strong> Calcule el ROI anual del proyecto
+                                        </div>
+                                    </div>
+                                    <div class="bg-white p-3 rounded border">
+                                        <div class="text-sm">
+                                            <strong>B)</strong> ¿En cuánto tiempo se recupera la inversión?
+                                        </div>
+                                    </div>
+                                    <div class="bg-white p-3 rounded border">
+                                        <div class="text-sm">
+                                            <strong>C)</strong> ¿Recomendaría proceder con el proyecto? Justifique
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-6 bg-orange-100 p-4 rounded border-2 border-orange-300">
+                            <details>
+                                <summary class="cursor-pointer font-semibold text-orange-800">Ver Solución</summary>
+                                <div class="mt-3 text-sm space-y-2">
+                                    <div><strong>Beneficio anual:</strong> $8,000 + $3,000 - $2,400 = $8,600 USD</div>
+                                    <div><strong>ROI:</strong> ($8,600 / $15,000) × 100 = 57.3% anual</div>
+                                    <div><strong>Payback:</strong> $15,000 / $8,600 = 1.74 años</div>
+                                    <div><strong>Recomendación:</strong> SÍ proceder. ROI excelente >50% y recuperación <2 años</div>
+                                </div>
+                            </details>
+                        </div>
+                    </div>
+
+                    <!-- Ejercicio 2 -->
+                    <div class="bg-blue-50 border border-blue-200 rounded-lg p-6">
+                        <h3 class="text-xl font-semibold text-blue-800 mb-4 flex items-center">
+                            <i class="fas fa-search mr-2"></i>
+                            Ejercicio 2: Análisis de Factibilidad Técnica
+                        </h3>
+                        
+                        <div class="space-y-4">
+                            <div>
+                                <h4 class="font-semibold mb-2">Escenario: Sistema de E-learning para UTU</h4>
+                                <p class="text-sm mb-4">UTU quiere desarrollar una plataforma de educación virtual para clases remotas.</p>
+                                
+                                <div class="grid md:grid-cols-3 gap-4">
+                                    <div class="bg-white p-4 rounded border">
+                                        <h5 class="font-semibold text-blue-700 mb-2">Requerimientos</h5>
+                                        <ul class="text-sm space-y-1">
+                                            <li>• 500 usuarios simultáneos</li>
+                                            <li>• Video streaming HD</li>
+                                            <li>• Chat en tiempo real</li>
+                                            <li>• Compartir pantalla</li>
+                                            <li>• Grabación de clases</li>
+                                        </ul>
+                                    </div>
+                                    
+                                    <div class="bg-white p-4 rounded border">
+                                        <h5 class="font-semibold text-blue-700 mb-2">Recursos Disponibles</h5>
+                                        <ul class="text-sm space-y-1">
+                                            <li>• 2 desarrolladores senior</li>
+                                            <li>• Presupuesto: $25,000</li>
+                                            <li>• Tiempo: 6 meses</li>
+                                            <li>• Servidor actual: básico</li>
+                                            <li>• Internet: 100 Mbps</li>
+                                        </ul>
+                                    </div>
+                                    
+                                    <div class="bg-white p-4 rounded border">
+                                        <h5 class="font-semibold text-blue-700 mb-2">Tareas</h5>
+                                        <ul class="text-sm space-y-1">
+                                            <li>• Evaluar factibilidad técnica</li>
+                                            <li>• Identificar riesgos principales</li>
+                                            <li>• Proponer alternativas</li>
+                                            <li>• Estimar complejidad (1-10)</li>
+                                            <li>• Recomendar decisión final</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="bg-blue-100 p-4 rounded border-2 border-blue-300">
+                                <h5 class="font-semibold text-blue-800 mb-2">Formato de Respuesta Sugerido</h5>
+                                <div class="text-sm space-y-1">
+                                    <div>1. <strong>Análisis de tecnologías necesarias</strong> (WebRTC, servidores streaming, etc.)</div>
+                                    <div>2. <strong>Evaluación de recursos</strong> (equipo, presupuesto, tiempo)</div>
+                                    <div>3. <strong>Identificación de gaps</strong> (qué falta para ser factible)</div>
+                                    <div>4. <strong>Propuesta de mitigación</strong> (soluciones SaaS, fases, etc.)</div>
+                                    <div>5. <strong>Veredicto justificado</strong> (factible/no factible/condiciones)</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Ejercicio 3 -->
+                    <div class="bg-green-50 border border-green-200 rounded-lg p-6">
+                        <h3 class="text-xl font-semibold text-green-800 mb-4 flex items-center">
+                            <i class="fas fa-project-diagram mr-2"></i>
+                            Ejercicio 3: Proyecto Integral
+                        </h3>
+                        
+                        <div class="space-y-4">
+                            <div>
+                                <h4 class="font-semibold mb-2">Propuesta: App de Transporte Estudiantil para UTU</h4>
+                                <p class="text-sm mb-4">Desarrollar una aplicación para coordinar el transporte compartido entre estudiantes de diferentes sedes de UTU.</p>
+                            </div>
+                            
+                            <div class="grid md:grid-cols-2 gap-4">
+                                <div class="bg-white p-4 rounded border">
+                                    <h5 class="font-semibold text-green-700 mb-2">Información Proporcionada</h5>
+                                    <ul class="text-sm space-y-1">
+                                        <li>• 1,200 estudiantes en 3 sedes</li>
+                                        <li>• 60% vive a >20km de UTU</li>
+                                        <li>• Costo transporte público: $2.50/viaje</li>
+                                        <li>• 40% tiene vehículo disponible</li>
+                                        <li>• Horarios: 7:30-12:00 y 13:00-17:30</li>
+                                        <li>• Presupuesto disponible: $8,000</li>
+                                    </ul>
+                                </div>
+                                
+                                <div class="bg-white p-4 rounded border">
+                                    <h5 class="font-semibold text-green-700 mb-2">Entregables Requeridos</h5>
+                                    <div class="text-sm space-y-2">
+                                        <div><strong>1. Análisis completo de factibilidad</strong></div>
+                                        <div class="ml-3 space-y-1">
+                                            <div>• Técnica (tecnologías, complejidad)</div>
+                                            <div>• Económica (ROI, costos, beneficios)</div>
+                                            <div>• Operativa (adopción, procesos)</div>
+                                            <div>• Legal (responsabilidades, seguros)</div>
+                                        </div>
+                                        <div><strong>2. Matriz de riesgos con mitigaciones</strong></div>
+                                        <div><strong>3. Recomendación final justificada</strong></div>
+                                        <div><strong>4. Plan de implementación (si procede)</strong></div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="bg-green-100 p-4 rounded border-2 border-green-300">
+                                <h5 class="font-semibold text-green-800 mb-2">Criterios de Evaluación</h5>
+                                <div class="grid md:grid-cols-4 gap-3 text-sm">
+                                    <div><strong>Análisis técnico:</strong> 25%</div>
+                                    <div><strong>Análisis económico:</strong> 25%</div>
+                                    <div><strong>Análisis operativo/legal:</strong> 25%</div>
+                                    <div><strong>Calidad de recomendación:</strong> 25%</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 8. Metodología y Evaluación -->
+        <section class="mb-12">
+            <div class="bg-white rounded-lg shadow-lg p-8">
+                <h2 class="text-3xl font-bold text-gray-800 mb-8 flex items-center">
+                    <i class="fas fa-chalkboard-teacher text-green-600 mr-3"></i>
+                    8. Metodología de Cursado y Evaluación
+                </h2>
+                
+                <div class="grid md:grid-cols-2 gap-8">
+                    <!-- Modalidad -->
+                    <div>
+                        <h3 class="text-2xl font-semibold text-green-600 mb-4">8.1 Modalidad de Cursado</h3>
+                        
+                        <div class="space-y-4">
+                            <div class="bg-green-50 p-4 rounded border border-green-200">
+                                <h4 class="font-semibold text-green-800 mb-2">Clases Presenciales</h4>
+                                <ul class="text-sm space-y-1">
+                                    <li>• 8 clases presenciales de 3 horas c/u</li>
+                                    <li>• Sesiones teórico-prácticas</li>
+                                    <li>• Análisis de casos en grupo</li>
+                                    <li>• Presentación de proyectos</li>
+                                </ul>
+                            </div>
+                            
+                            <div class="bg-blue-50 p-4 rounded border border-blue-200">
+                                <h4 class="font-semibold text-blue-800 mb-2">Trabajo Autónomo</h4>
+                                <ul class="text-sm space-y-1">
+                                    <li>• 36 horas de trabajo individual</li>
+                                    <li>• Lecturas obligatorias</li>
+                                    <li>• Desarrollo de proyecto final</li>
+                                    <li>• Ejercicios prácticos</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Dispositivos Didácticos -->
+                    <div>
+                        <h3 class="text-2xl font-semibold text-green-600 mb-4">8.2 Dispositivos Didácticos</h3>
+                        
+                        <div class="space-y-4">
+                            <div class="bg-purple-50 p-4 rounded border border-purple-200">
+                                <h4 class="font-semibold text-purple-800 mb-2">Recursos de Aprendizaje</h4>
+                                <ul class="text-sm space-y-1">
+                                    <li>• Material teórico digitalizado</li>
+                                    <li>• Casos de estudio reales</li>
+                                    <li>• Plantillas de análisis</li>
+                                    <li>• Videos explicativos</li>
+                                    <li>• Simuladores financieros</li>
+                                </ul>
+                            </div>
+                            
+                            <div class="bg-yellow-50 p-4 rounded border border-yellow-200">
+                                <h4 class="font-semibold text-yellow-800 mb-2">Actividades Interactivas</h4>
+                                <ul class="text-sm space-y-1">
+                                    <li>• Workshops de cálculo ROI</li>
+                                    <li>• Debates sobre proyectos polémicos</li>
+                                    <li>• Simulacros de presentación</li>
+                                    <li>• Peer review de análisis</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sistema de Evaluación -->
+                <div class="mt-8">
+                    <h3 class="text-2xl font-semibold text-green-600 mb-6">8.3 Sistema de Evaluación</h3>
+                    
+                    <div class="grid md:grid-cols-3 gap-6">
+                        <div class="bg-indigo-50 p-6 rounded-lg border border-indigo-200">
+                            <h4 class="text-xl font-semibold text-indigo-800 mb-3 flex items-center">
+                                <i class="fas fa-file-alt mr-2"></i>
+                                Proyecto Final
+                            </h4>
+                            <div class="space-y-2 text-sm">
+                                <div class="flex justify-between">
+                                    <span>Peso:</span>
+                                    <span class="font-semibold">50%</span>
+                                </div>
+                                <div class="text-indigo-700">
+                                    Análisis completo de factibilidad de un proyecto real propuesto por el estudiante o asignado por el docente.
+                                </div>
+                                <div class="mt-2">
+                                    <strong>Incluye:</strong>
+                                    <ul class="mt-1 space-y-1">
+                                        <li>• Informe escrito (15-20 págs)</li>
+                                        <li>• Presentación oral (15 min)</li>
+                                        <li>• Defensa ante preguntas</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-orange-50 p-6 rounded-lg border border-orange-200">
+                            <h4 class="text-xl font-semibold text-orange-800 mb-3 flex items-center">
+                                <i class="fas fa-tasks mr-2"></i>
+                                Evaluaciones Parciales
+                            </h4>
+                            <div class="space-y-2 text-sm">
+                                <div class="flex justify-between">
+                                    <span>Peso:</span>
+                                    <span class="font-semibold">30%</span>
+                                </div>
+                                <div class="text-orange-700">
+                                    Ejercicios prácticos y pruebas cortas sobre conceptos específicos.
+                                </div>
+                                <div class="mt-2">
+                                    <strong>Componentes:</strong>
+                                    <ul class="mt-1 space-y-1">
+                                        <li>• Quiz ROI y métricas (10%)</li>
+                                        <li>• Análisis factibilidad técnica (10%)</li>
+                                        <li>• Matriz de riesgos (10%)</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-green-50 p-6 rounded-lg border border-green-200">
+                            <h4 class="text-xl font-semibold text-green-800 mb-3 flex items-center">
+                                <i class="fas fa-comments mr-2"></i>
+                                Participación
+                            </h4>
+                            <div class="space-y-2 text-sm">
+                                <div class="flex justify-between">
+                                    <span>Peso:</span>
+                                    <span class="font-semibold">20%</span>
+                                </div>
+                                <div class="text-green-700">
+                                    Participación activa en clases, debates y actividades grupales.
+                                </div>
+                                <div class="mt-2">
+                                    <strong>Criterios:</strong>
+                                    <ul class="mt-1 space-y-1">
+                                        <li>• Asistencia y puntualidad</li>
+                                        <li>• Calidad de intervenciones</li>
+                                        <li>• Colaboración en grupos</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Escala de Calificaciones -->
+                    <div class="mt-6 bg-gray-50 p-4 rounded border">
+                        <h4 class="font-semibold mb-3">Escala de Calificaciones</h4>
+                        <div class="grid md:grid-cols-5 gap-2 text-sm text-center">
+                            <div class="bg-red-100 p-2 rounded"><strong>1-2:</strong> Insuficiente</div>
+                            <div class="bg-orange-100 p-2 rounded"><strong>3-4:</strong> Regular</div>
+                            <div class="bg-yellow-100 p-2 rounded"><strong>5-6:</strong> Bueno</div>
+                            <div class="bg-green-100 p-2 rounded"><strong>7-8:</strong> Muy Bueno</div>
+                            <div class="bg-blue-100 p-2 rounded"><strong>9-12:</strong> Excelente</div>
+                        </div>
+                        <div class="mt-2 text-sm text-gray-600">
+                            <strong>Nota mínima para aprobar:</strong> 5 (cinco) - Se requiere aprobar todas las instancias de evaluación
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 9. Bibliografía y Recursos -->
+        <section class="mb-12">
+            <div class="bg-white rounded-lg shadow-lg p-8">
+                <h2 class="text-3xl font-bold text-gray-800 mb-8 flex items-center">
+                    <i class="fas fa-books text-red-600 mr-3"></i>
+                    9. Bibliografía y Recursos
+                </h2>
+                
+                <div class="space-y-6">
+                    <!-- Bibliografía Obligatoria -->
+                    <div>
+                        <h3 class="text-2xl font-semibold text-red-600 mb-4">9.1 Bibliografía Obligatoria</h3>
+                        
+                        <div class="space-y-4">
+                            <div class="bg-red-50 border border-red-200 p-4 rounded-lg">
+                                <h4 class="font-semibold text-red-800 mb-2">Pressman, R. (2024)</h4>
+                                <p class="text-sm text-red-700 mb-2">
+                                    <em>"Ingeniería del Software: Un enfoque práctico"</em> - 9na Edición
+                                </p>
+                                <p class="text-xs text-red-600">
+                                    <strong>Capítulos relevantes:</strong> 3 (Proceso de Software), 26 (Estimación), 27 (Planificación)
+                                    <br><strong>Disponible:</strong> Biblioteca UTU - Formato físico y digital
+                                </p>
+                            </div>
+                            
+                            <div class="bg-red-50 border border-red-200 p-4 rounded-lg">
+                                <h4 class="font-semibold text-red-800 mb-2">Sommerville, I. (2023)</h4>
+                                <p class="text-sm text-red-700 mb-2">
+                                    <em>"Software Engineering"</em> - 10ma Edición
+                                </p>
+                                <p class="text-xs text-red-600">
+                                    <strong>Capítulos relevantes:</strong> 23 (Project Planning), 24 (Quality Management)
+                                    <br><strong>Disponible:</strong> E-book biblioteca - Acceso via portal académico
+                                </p>
+                            </div>
+                            
+                            <div class="bg-red-50 border border-red-200 p-4 rounded-lg">
+                                <h4 class="font-semibold text-red-800 mb-2">Kendall, K. & Kendall, J. (2022)</h4>
+                                <p class="text-sm text-red-700 mb-2">
+                                    <em>"Análisis y diseño de sistemas"</em> - 9na Edición
+                                </p>
+                                <p class="text-xs text-red-600">
+                                    <strong>Capítulos relevantes:</strong> 1-3 (Análisis de sistemas), 11 (Análisis costo-beneficio)
+                                    <br><strong>Disponible:</strong> Biblioteca central - Préstamo domiciliario
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Bibliografía Complementaria -->
+                    <div>
+                        <h3 class="text-2xl font-semibold text-blue-600 mb-4">9.2 Bibliografía Complementaria</h3>
+                        
+                        <div class="grid md:grid-cols-2 gap-4">
+                            <div class="space-y-3">
+                                <div class="bg-blue-50 border border-blue-200 p-3 rounded">
+                                    <h5 class="font-semibold text-blue-800">McConnell, S. (2023)</h5>
+                                    <p class="text-sm text-blue-700"><em>"Estimación de software"</em></p>
+                                    <p class="text-xs text-blue-600">Técnicas avanzadas de estimación</p>
+                                </div>
+                                
+                                <div class="bg-blue-50 border border-blue-200 p-3 rounded">
+                                    <h5 class="font-semibold text-blue-800">Boehm, B. & Turner, R. (2021)</h5>
+                                    <p class="text-sm text-blue-700"><em>"Balancing Agility and Discipline"</em></p>
+                                    <p class="text-xs text-blue-600">Factibilidad en metodologías ágiles</p>
+                                </div>
+                            </div>
+                            
+                            <div class="space-y-3">
+                                <div class="bg-blue-50 border border-blue-200 p-3 rounded">
+                                    <h5 class="font-semibold text-blue-800">Laudon, K. & Laudon, J. (2024)</h5>
+                                    <p class="text-sm text-blue-700"><em>"Management Information Systems"</em></p>
+                                    <p class="text-xs text-blue-600">Análisis económico de TI</p>
+                                </div>
+                                
+                                <div class="bg-blue-50 border border-blue-200 p-3 rounded">
+                                    <h5 class="font-semibold text-blue-800">Whitten, J. & Bentley, L. (2023)</h5>
+                                    <p class="text-sm text-blue-700"><em>"Systems Analysis and Design Methods"</em></p>
+                                    <p class="text-xs text-blue-600">Métodos de análisis de viabilidad</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Recursos Digitales -->
+                    <div>
+                        <h3 class="text-2xl font-semibold text-purple-600 mb-4">9.3 Recursos Digitales y Herramientas</h3>
+                        
+                        <div class="grid md:grid-cols-3 gap-4">
+                            <div class="bg-purple-50 border border-purple-200 p-4 rounded">
+                                <h4 class="font-semibold text-purple-800 mb-3 flex items-center">
+                                    <i class="fas fa-calculator mr-2"></i>
+                                    Calculadoras Financieras
+                                </h4>
+                                <ul class="text-sm space-y-2">
+                                    <li>• <a href="#" class="text-purple-600 hover:underline">ROI Calculator Online</a></li>
+                                    <li>• <a href="#" class="text-purple-600 hover:underline">NPV/IRR Spreadsheet Template</a></li>
+                                    <li>• <a href="#" class="text-purple-600 hover:underline">Payback Period Calculator</a></li>
+                                </ul>
+                            </div>
+                            
+                            <div class="bg-green-50 border border-green-200 p-4 rounded">
+                                <h4 class="font-semibold text-green-800 mb-3 flex items-center">
+                                    <i class="fas fa-chart-bar mr-2"></i>
+                                    Herramientas de Análisis
+                                </h4>
+                                <ul class="text-sm space-y-2">
+                                    <li>• <a href="#" class="text-green-600 hover:underline">Risk Assessment Matrix</a></li>
+                                    <li>• <a href="#" class="text-green-600 hover:underline">SWOT Analysis Template</a></li>
+                                    <li>• <a href="#" class="text-green-600 hover:underline">Gantt Project Planning</a></li>
+                                </ul>
+                            </div>
+                            
+                            <div class="bg-orange-50 border border-orange-200 p-4 rounded">
+                                <h4 class="font-semibold text-orange-800 mb-3 flex items-center">
+                                    <i class="fas fa-video mr-2"></i>
+                                    Material Audiovisual
+                                </h4>
+                                <ul class="text-sm space-y-2">
+                                    <li>• <a href="#" class="text-orange-600 hover:underline">Video: "Cómo calcular ROI"</a></li>
+                                    <li>• <a href="#" class="text-orange-600 hover:underline">Webinar: "Casos de éxito"</a></li>
+                                    <li>• <a href="#" class="text-orange-600 hover:underline">Podcast: "Factibilidad Ágil"</a></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Normativas Uruguayas -->
+                    <div>
+                        <h3 class="text-2xl font-semibold text-gray-600 mb-4">9.4 Normativas y Regulaciones (Uruguay)</h3>
+                        
+                        <div class="bg-gray-50 border border-gray-200 p-4 rounded">
+                            <div class="grid md:grid-cols-2 gap-4 text-sm">
+                                <div>
+                                    <h5 class="font-semibold mb-2">Protección de Datos</h5>
+                                    <ul class="space-y-1">
+                                        <li>• Ley 18.331 - Protección de datos personales</li>
+                                        <li>• Decreto 414/009 - Reglamentación</li>
+                                        <li>• Resolución URCDP - Guías prácticas</li>
+                                    </ul>
+                                </div>
+                                <div>
+                                    <h5 class="font-semibold mb-2">Comercio Electrónico</h5>
+                                    <ul class="space-y-1">
+                                        <li>• Ley 18.600 - Documento electrónico</li>
+                                        <li>• Ley 19.210 - Facturación electrónica</li>
+                                        <li>• Regulaciones BCU - Medios de pago</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="text-center py-8 border-t border-gray-200">
+            <div class="text-gray-600">
+                <p class="text-sm">
+                    <strong>Guía Didáctica: Análisis de Factibilidad en Ingeniería del Software</strong>
+                </p>
+                <p class="text-xs mt-2">
+                    UTU Canelones - Tecnólogo en Informática | 2024
+                </p>
+                <p class="text-xs text-gray-500 mt-1">
+                    Material educativo para uso académico exclusivo
+                </p>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        // Gráfico ROI
+        const ctx = document.getElementById('roiChart').getContext('2d');
+        new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: ['Año 0', 'Año 1', 'Año 2', 'Año 3'],
+                datasets: [{
+                    label: 'Flujo Acumulado (USD)',
+                    data: [-6800, -4136, -332, 3662],
+                    borderColor: '#3b82f6',
+                    backgroundColor: 'rgba(59, 130, 246, 0.1)',
+                    fill: true,
+                    tension: 0.4
+                }, {
+                    label: 'Punto de Equilibrio',
+                    data: [0, 0, 0, 0],
+                    borderColor: '#ef4444',
+                    borderDash: [5, 5],
+                    pointRadius: 0
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    title: {
+                        display: true,
+                        text: 'Proyección Financiera - App Cantina UTU'
+                    },
+                    legend: {
+                        display: true,
+                        position: 'top'
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: false,
+                        title: {
+                            display: true,
+                            text: 'Flujo Neto Acumulado (USD)'
+                        },
+                        grid: {
+                            color: function(context) {
+                                if (context.tick.value === 0) {
+                                    return '#ef4444';
+                                }
+                                return '#e5e7eb';
+                            },
+                            lineWidth: function(context) {
+                                if (context.tick.value === 0) {
+                                    return 2;
+                                }
+                                return 1;
+                            }
+                        }
+                    },
+                    x: {
+                        title: {
+                            display: true,
+                            text: 'Período'
+                        }
+                    }
+                }
+            }
+        });
+
+        // Smooth scrolling para navegación interna (si se agregan enlaces)
+        document.addEventListener('DOMContentLoaded', function() {
+            // Añadir efectos hover a las tarjetas
+            const cards = document.querySelectorAll('.module-card');
+            cards.forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-2px)';
+                });
+                card.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0)';
+                });
+            });
+        });
+    </script>
+</body>
+</html>
